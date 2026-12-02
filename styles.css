@@ -2011,6 +2011,12 @@ h3 {
   letter-spacing: -0.02em;
 }
 
+.ticket__row strong.ticket__sha {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0;
+}
+
 .ticket__link {
   margin-top: 18px;
   color: rgba(243, 238, 226, 0.52);
