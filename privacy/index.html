@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayOn privacy note</title>
+  <meta name="description" content="What StayOn stores on the device, what leaves it during the GitHub update check, and what the app never collects.">
+  <meta name="theme-color" content="#F3EEE2">
+  <meta property="og:title" content="StayOn privacy note">
+  <meta property="og:description" content="What StayOn stores on the device, what leaves it during the GitHub update check, and what the app never collects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mumayank.github.io/stayon-releases/privacy/">
+  <meta property="og:image" content="https://mumayank.github.io/stayon-releases/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=1">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var stored = localStorage.getItem('showcase-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#07131F' : '#F3EEE2');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the privacy note</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="../" aria-label="StayOn home">
+        <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-device-mobile"></use></svg></span>
+        <span class="brand__name">StayOn</span>
+      </a>
+
+      <div class="nav__actions">
+        <button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon theme__sun" aria-hidden="true"><use href="../assets/icons.svg#i-sun"></use></svg>
+          <svg class="icon theme__moon" aria-hidden="true"><use href="../assets/icons.svg#i-moon"></use></svg>
+        </button>
+        <a class="btn btn--install btn--nav" href="../">Back to the app</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap legal">
+      <h1>Privacy note</h1>
+      <p class="legal__date">Effective 2026-12-02</p>
+
+      <p>StayOn is a small Android utility. It has no account, no analytics and no advertising. This note lists exactly what stays on the device and what leaves it.</p>
+
+      <h2>What StayOn stores on the device</h2>
+      <ul>
+        <li>The on duration and the off duration you chose.</li>
+        <li>The saved mode, on or off.</li>
+        <li>The session stamp used to draw the live countdown.</li>
+        <li>The update metadata needed to resume a download: the release version, download id, file path, SHA-256 and the last install result.</li>
+      </ul>
+      <p>These values live in the app's private storage. They are not uploaded anywhere.</p>
+
+      <h2>What leaves the device</h2>
+      <p>When StayOn comes to the foreground, it asks GitHub for the latest release in the public repository. That request includes the IP address GitHub sees, the normal HTTPS request headers, and a StayOn user agent. GitHub returns the release metadata. If a newer version exists, the app downloads the signed APK from the release asset URL.</p>
+      <p>The update check and the APK download are the only network calls. A debug build does not check and does not download.</p>
+
+      <h2>Hosting</h2>
+      <p>This site is served by GitHub Pages. GitHub may log requests to this site as part of serving it, under its own privacy terms. The site itself adds no analytics, cookies, forms or third-party scripts.</p>
+
+      <h2>What StayOn never collects</h2>
+      <ul>
+        <li>No account, email address or phone number.</li>
+        <li>No analytics, telemetry or advertising ID.</li>
+        <li>No location.</li>
+        <li>No contacts.</li>
+        <li>No files or photos.</li>
+        <li>No screen content.</li>
+      </ul>
+
+      <h2>The Accessibility service</h2>
+      <p>The optional restart-on-touch service declares four event types: view clicked, view scrolled, text changed and window state changed. It reads the event type and the event time only. It never reads event text, content descriptions, class names, the window tree or any screen content. It does not draw over other apps and does not request touch exploration.</p>
+      <p>The service is optional. Without it, the countdown still runs from the last session stamp and the app says that interactions do not restart the session.</p>
+
+      <h2>Downloaded APKs</h2>
+      <p>A downloaded update is stored in the app's external files directory, under Download. The app verifies its SHA-256 before it opens the system installer. The file is deleted after a successful install. The app never installs anything silently: Android shows its own install prompt.</p>
+
+      <h2>Contact</h2>
+      <p>Questions or a bug report can go to the public issue tracker at <a href="https://github.com/mumayank/stayon-releases/issues">github.com/mumayank/stayon-releases/issues</a>.</p>
+
+      <p class="legal__back"><a class="arrow-link" href="../">Back to StayOn <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow-right"></use></svg></a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__start">
+        <a class="brand brand--footer" href="../" aria-label="StayOn, back to top">
+          <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-device-mobile"></use></svg></span>
+          <span class="brand__name">StayOn</span>
+        </a>
+        <p>One tile, then out of the way.</p>
+      </div>
+      <p class="footer__credit">by mumayank</p>
+      <nav class="footer__links" aria-label="Site">
+        <a href="../privacy/">Privacy</a>
+        <a href="../#changelog">Changelog</a>
+        <a href="https://github.com/mumayank/stayon-releases/releases">Releases</a>
+        <span>Android 9+</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=1" defer></script>
+</body>
+</html>

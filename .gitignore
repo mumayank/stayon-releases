@@ -1,0 +1,6 @@
+.DS_Store
+captures/
+source-shots/
+reports/
+node_modules/
+*.log

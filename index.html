@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayOn - Keep the screen on, then let it go</title>
+  <meta name="description" content="One Quick Settings tile for the times you need the screen awake, with a live countdown and an automatic reset.">
+  <meta name="theme-color" content="#F3EEE2">
+  <meta property="og:title" content="StayOn - Keep the screen on. Then let it go.">
+  <meta property="og:description" content="One Quick Settings tile for the times you need the screen awake, with a live countdown and an automatic reset.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mumayank.github.io/stayon-releases/">
+  <meta property="og:image" content="https://mumayank.github.io/stayon-releases/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mumayank.github.io/stayon-releases/assets/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-front.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var stored = localStorage.getItem('showcase-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#07131F' : '#F3EEE2');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the good part</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="StayOn home">
+        <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-device-mobile"></use></svg></span>
+        <span class="brand__name">StayOn</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#feature-a">The tile</a>
+        <a href="#feature-b">The countdown</a>
+        <a href="#install">Install</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon theme__sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+          <svg class="icon theme__moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+        </button>
+        <a class="btn btn--install btn--nav" href="https://github.com/mumayank/stayon-releases/releases/latest">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download-simple"></use></svg>
+          Install now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Keep the screen on. Then let it go.</p>
+          <h1>Keep the screen <span class="mark">awake</span>.<br>Then let it go.</h1>
+          <p class="hero__sub">One Quick Settings tile for the times you need the screen awake, with a live countdown and an automatic reset.</p>
+          <div class="hero__cta">
+            <a class="btn btn--install" href="https://github.com/mumayank/stayon-releases/releases/latest">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download-simple"></use></svg>
+              Install 1.2.0
+            </a>
+            <a class="arrow-link" href="#feature-a">See the tile <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-down"></use></svg></a>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-label="StayOn screens">
+          <div class="hero__phone hero__phone--back">
+            <div class="phone">
+              <div class="phone__screen">
+                <img src="assets/img/hero-back.webp" width="760" height="1688" alt="The Android notification shade with a StayOn card reading Up to 01:00 left." fetchpriority="low">
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__phone hero__phone--front">
+            <div class="phone">
+              <div class="phone__screen">
+                <img src="assets/img/hero-front.webp" width="900" height="2000" alt="The StayOn app showing On for 1 hour and Up to 01:00 left, with a Turn off button." fetchpriority="high">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>ONE TILE <b>*</b> NO ACCOUNT <b>*</b> NO ADS <b>*</b> NO ANALYTICS <b>*</b> 10 SECONDS TO 24 HOURS <b>*</b> ANDROID 9 AND LATER <b>*</b> </span>
+          <span>ONE TILE <b>*</b> NO ACCOUNT <b>*</b> NO ADS <b>*</b> NO ANALYTICS <b>*</b> 10 SECONDS TO 24 HOURS <b>*</b> ANDROID 9 AND LATER <b>*</b> </span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--feature-a" id="feature-a">
+      <div class="wrap">
+        <div class="feature-a">
+          <div class="feature-a__copy reveal">
+            <span class="ghost-num" aria-hidden="true">01</span>
+            <h2>The tile tells<br>the truth.</h2>
+            <p class="lead">If Android did not keep the timeout, the tile does not say On.</p>
+            <p class="body">StayOn writes the system timeout and reads it back. A change from another app shows up as Check, with the real value and an adb fallback.</p>
+
+            <dl class="stats">
+              <div><dt>Off</dt><dd>30s <small>default</small></dd></div>
+              <div><dt>On</dt><dd>1h <small>default</small></dd></div>
+              <div><dt>Ceiling</dt><dd>24h <small>range</small></dd></div>
+            </dl>
+
+            <p class="note note--inline">Every tap toggles from the value Android actually holds.</p>
+          </div>
+
+          <div class="feature-a__art reveal">
+            <span class="big-time" aria-hidden="true">On</span>
+            <figure class="stat-card">
+              <img src="assets/img/feature-a-card.webp" width="1148" height="619" alt="StayOn status card showing On for 1 hour and Up to 01:00 left." loading="lazy">
+              <figcaption class="sr-only">The app card reading the real system timeout.</figcaption>
+            </figure>
+            <div class="hand hand--card">
+              <svg class="doodle" viewBox="0 0 110 70" aria-hidden="true">
+                <path d="M6 58c20-10 38-26 48-45" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M46 9c3 1 6 2 9 5M52 19c1-3 2-6 3-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <span>read back, every time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--feature-b" id="feature-b">
+      <div class="wrap">
+        <div class="feature-b">
+          <div class="feature-b__art reveal">
+            <div class="feature-b__phone feature-b__phone--board">
+              <div class="phone">
+                <div class="phone__screen">
+                  <img src="assets/img/hero-front.webp" width="900" height="2000" alt="The StayOn app card with Up to 01:00 left and a Turn off button." loading="lazy">
+                </div>
+              </div>
+            </div>
+            <div class="feature-b__phone feature-b__phone--drop">
+              <div class="phone">
+                <div class="phone__screen">
+                  <img src="assets/img/feature-b-two.webp" width="760" height="1688" alt="The Android shade with the StayOn tile at 1h and a notification reading Up to 00:59 left." loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-b__copy reveal">
+            <span class="ghost-num" aria-hidden="true">02</span>
+            <h2>A countdown<br>you can trust.</h2>
+            <p class="lead">The app card and the notification shade read the same plan, so they cannot disagree.</p>
+            <p class="body">Up to HH:MM left, refreshed once a minute. The label says Up to because touching the screen restarts the system idle timer.</p>
+
+            <ul class="legend">
+              <li><span class="legend__dot legend__dot--one" aria-hidden="true"></span><strong>The app card</strong><span>Up to 01:00 left above the body</span></li>
+              <li><span class="legend__dot legend__dot--two" aria-hidden="true"></span><strong>The shade</strong><span>The same countdown with a Turn off action</span></li>
+            </ul>
+
+            <a class="arrow-link" href="#proof">
+              See both surfaces <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bubble" id="bubble">
+      <div class="wrap">
+        <div class="bubble-panel reveal">
+          <div class="bubble-panel__copy">
+            <span class="pill pill--accent">the part that lets go</span>
+            <h2>It ends when<br>the screen does.</h2>
+            <p class="lead lead--light">Turn the screen off and StayOn puts the timeout back to 30 seconds. The tile goes Off. Nothing is left holding it on.</p>
+
+            <ul class="ticks ticks--light">
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"></use></svg> Screen off resets the timeout</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"></use></svg> One writer, read back every time</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-down"></use></svg> No dead guard state</li>
+            </ul>
+
+            <p class="bubble-panel__foot">No floating card. One tile and one promise.</p>
+          </div>
+
+          <div class="bubble-stage">
+            <div class="bubble-stage__phone">
+              <div class="phone phone--tilt">
+                <div class="phone__screen">
+                  <img src="assets/img/dark-stage.webp" width="820" height="1822" alt="The StayOn app in the Off state, with Android reporting a 30 second timeout." loading="lazy">
+                </div>
+              </div>
+            </div>
+            <p class="bubble-stage__caption">the off state, after the screen goes dark</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--notifs" id="proof">
+      <div class="wrap">
+        <div class="notifs">
+          <div class="notifs__copy reveal">
+            <span class="ghost-num" aria-hidden="true">03</span>
+            <h2>The countdown,<br>in two places.</h2>
+            <p class="lead">The app card and the notification shade show the same remaining window. The tile sits in the panel above them.</p>
+            <p class="body">One post per minute. No seconds, no chronometer, no second opinion.</p>
+
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg> Same plan in both</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"></use></svg> One minute tick</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-device-mobile"></use></svg> Touch reset is optional</li>
+            </ul>
+          </div>
+
+          <div class="notifs__art reveal">
+            <figure class="notif notif--big">
+              <img src="assets/img/proof-large.webp" width="1060" height="530" alt="The StayOn notification reading Up to 00:59 left with a Turn off action." loading="lazy">
+              <figcaption><span class="notif__dot" aria-hidden="true"></span> The shade, one minute in <span class="notif__muted">Up to 00:59 left</span></figcaption>
+            </figure>
+
+            <figure class="notif notif--small">
+              <img src="assets/img/proof-small.webp" width="1085" height="202" alt="The real Quick Settings panel with the StayOn tile showing 1h next to Internet." loading="lazy">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-device-mobile"></use></svg> The real panel <span class="notif__muted">StayOn next to Internet</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--maps">
+      <div class="wrap">
+        <div class="maps__head reveal">
+          <h2>From ten seconds<br>to a day.</h2>
+          <p class="lead">Three real renders of the tile at the ends of its range, with the 1 hour default in the middle.</p>
+        </div>
+
+        <div class="maps__strip reveal" tabindex="0" role="group" aria-label="Three StayOn tile renders">
+          <figure class="map-card map-card--one">
+            <div class="map-card__img">
+              <img src="assets/img/strip-one.webp" width="320" height="320" alt="StayOn tile render showing 30s." loading="lazy">
+            </div>
+            <figcaption><span>01</span> Off, 30 seconds <em>the default off window</em></figcaption>
+          </figure>
+
+          <figure class="map-card map-card--two">
+            <div class="map-card__img">
+              <img src="assets/img/strip-two.webp" width="320" height="320" alt="StayOn tile render showing 1h in the active state." loading="lazy">
+            </div>
+            <figcaption><span>02</span> On, 1 hour <em>the default on window</em></figcaption>
+          </figure>
+
+          <figure class="map-card map-card--three">
+            <div class="map-card__img">
+              <img src="assets/img/strip-three.webp" width="320" height="320" alt="StayOn tile render showing 24h." loading="lazy">
+            </div>
+            <figcaption><span>03</span> Ceiling, 24 hours <em>the top of the range</em></figcaption>
+          </figure>
+        </div>
+
+        <p class="maps__foot reveal">The tile shows the configured duration. Not a status light.</p>
+      </div>
+    </section>
+
+    <section class="section section--setup">
+      <div class="wrap">
+        <div class="setup">
+          <div class="setup__copy reveal">
+            <span class="ghost-num" aria-hidden="true">04</span>
+            <h2>Set it once.<br>Then forget it.</h2>
+            <p class="lead">Open it, grant the two permissions it asks for, and add the tile. There is no account and no onboarding tour.</p>
+
+            <ol class="steps">
+              <li><span>01</span><div><strong>Allow screen timeout changes</strong><p>StayOn needs the system write grant to hold the screen awake.</p></div></li>
+              <li><span>02</span><div><strong>Let the reset run</strong><p>Battery optimization would stop the screen-off reset.</p></div></li>
+              <li><span>03</span><div><strong>Add the tile</strong><p>Open Quick Settings, tap Edit, drag StayOn into the panel.</p></div></li>
+              <li><span>04</span><div><strong>Optional: restart on touch</strong><p>Accessibility access restarts the countdown on your next interaction. It reads event types only.</p></div></li>
+            </ol>
+
+            <p class="restricted-note">On Android 13 and later, if the Accessibility toggle is greyed out, open App info, use the overflow menu, and choose Allow restricted settings. That is a system rule for direct APKs, not a StayOn setting.</p>
+
+            <a class="link-chip" href="privacy/">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"></use></svg>
+              <span>Read the privacy note</span>
+            </a>
+          </div>
+
+          <div class="setup__art reveal">
+            <div class="phone phone--setup">
+              <div class="phone__screen">
+                <img src="assets/img/setup-screen.webp" width="900" height="2000" alt="The StayOn permissions screen with screen timeout allowed, the reset allowed, notifications on, and the optional Accessibility card not allowed." loading="lazy">
+              </div>
+            </div>
+            <div class="setup__privacy">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"></use></svg>
+              <div class="setup__privacy-copy">
+                <strong>No account. No analytics.</strong>
+                <ul class="setup__privacy-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-lock-simple"></use></svg><span>The only network call is the GitHub update check.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye-slash"></use></svg><span>No location, contacts, files or screen content.</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download-simple"></use></svg><span>Downloaded APKs are deleted after install.</span></li>
+                </ul>
+                <a class="setup__privacy-link" href="privacy/">How the update check works</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bento">
+      <div class="wrap">
+        <div class="bento__head reveal">
+          <h2>Small app.<br>Short list of not-annoying.</h2>
+          <p class="lead">One job, done with the system instead of around it.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento__card bento__card--coffee reveal">
+            <div class="bento__copy">
+              <h3>One tile</h3>
+              <p>No widget, no shortcut, no ritual. It lives in Quick Settings.</p>
+            </div>
+            <div class="bento__art bento__art--coffee">
+              <img src="assets/img/strip-two.webp" width="320" height="320" alt="" loading="lazy">
+            </div>
+          </article>
+
+          <article class="bento__card bento__card--background reveal">
+            <div class="bento__copy">
+              <h3>No account</h3>
+              <p>Nothing to sign into. No email, no password, no profile.</p>
+            </div>
+            <svg class="icon bento__gauge" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"></use></svg>
+          </article>
+
+          <article class="bento__card bento__card--bubble reveal">
+            <span class="bento__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye-slash"></use></svg></span>
+            <div class="bento__copy">
+              <h3>No ads. No analytics.</h3>
+              <p>The only network call is the GitHub update check.</p>
+            </div>
+          </article>
+
+          <article class="bento__card bento__card--silent reveal">
+            <span class="bento__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"></use></svg></span>
+            <div class="bento__copy">
+              <h3>10 seconds to 24 hours</h3>
+              <p>Set the ceiling once. The tile uses it.</p>
+            </div>
+          </article>
+
+          <article class="bento__card bento__card--privacy reveal">
+            <span class="bento__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-simple-slash"></use></svg></span>
+            <div class="bento__copy">
+              <h3>Offline by default</h3>
+              <p>The tile works without a connection. Only updates touch the network.</p>
+            </div>
+          </article>
+
+          <article class="bento__card bento__card--cadence reveal">
+            <div class="bento__copy">
+              <h3>Updates from GitHub</h3>
+              <p>Signed APK, SHA-256 verified, handed to the system installer.</p>
+            </div>
+            <div class="cadence" aria-label="Update facts: signed APK, SHA-256, GitHub">
+              <span>APK</span><span>SHA-256</span><span>GitHub</span>
+            </div>
+            <svg class="icon bento__gauge" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--changelog" id="changelog">
+      <div class="wrap">
+        <div class="changelog__head reveal">
+          <h2>What changed.</h2>
+          <p class="lead">Real releases, newest first. The release page carries the assets and the checksum.</p>
+        </div>
+
+        <ol class="changelog">
+          <li class="changelog__item reveal">
+            <div class="changelog__meta"><strong>1.2.0</strong><span>2026-12-02</span></div>
+            <p class="changelog__notes">Self-update from GitHub with a SHA-256 check. A smaller R8 release. The tile, countdown and screen-off guard are unchanged.</p>
+          </li>
+          <li class="changelog__item reveal">
+            <div class="changelog__meta"><strong>1.1.6</strong><span>2026-12-02</span></div>
+            <p class="changelog__notes">Touch reset through a view-based Accessibility service. Up to HH:MM left. API 36.1 Live Update proof.</p>
+          </li>
+          <li class="changelog__item reveal">
+            <div class="changelog__meta"><strong>1.1.5</strong><span>2026-12-01</span></div>
+            <p class="changelog__notes">Stale app card fix, API 33 fallback and API 36.1 promotion proof.</p>
+          </li>
+        </ol>
+
+        <a class="arrow-link changelog__all" href="https://github.com/mumayank/stayon-releases/releases">
+          All releases <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--cta" id="install">
+      <div class="wrap">
+        <div class="cta">
+          <div class="cta__copy reveal">
+            <h2>One tile.<br>Then out of the way.</h2>
+            <p class="lead">Android 9 and later. One signed APK. No store, no account, no newsletter popup.</p>
+            <div class="cta__actions">
+              <a class="btn btn--navy" href="https://github.com/mumayank/stayon-releases/releases/latest">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download-simple"></use></svg>
+                Download the APK
+              </a>
+              <span class="cta__aside">Updates check when the app comes to the foreground.</span>
+            </div>
+            <ol class="install-steps">
+              <li><span>01</span><div><strong>Download the signed APK</strong> from the release page.</div></li>
+              <li><span>02</span><div><strong>Allow installs from this source</strong> once, when Android asks.</div></li>
+              <li><span>03</span><div><strong>Open it once.</strong> The tile is in Quick Settings.</div></li>
+              <li><span>04</span><div><strong>Already on 1.1.6?</strong> Install 1.2.0 once by hand. Updates are automatic after that.</div></li>
+            </ol>
+            <p class="install-note">Play Protect may warn because this is a direct APK. Install anyway only if the download came from this page.</p>
+          </div>
+
+          <div class="cta__art reveal">
+            <div class="ticket" aria-label="StayOn install pass, Android 9 and later, version 1.2.0">
+              <div class="ticket__main">
+                <p class="ticket__kicker">Install pass</p>
+                <p class="ticket__brand">StayOn</p>
+                <p class="ticket__route">Android <span aria-hidden="true">/</span> 1.2.0</p>
+                <div class="ticket__row"><span>Version</span><strong>1.2.0</strong></div>
+                <div class="ticket__row"><span>Package</span><strong>Android 9+</strong></div>
+                <p class="ticket__link">mumayank/stayon-releases</p>
+              </div>
+              <div class="ticket__stub">
+                <div class="barcode" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <span class="ticket__stamp">Install</span>
+                <span class="ticket__small">Signed APK.<br>SHA-256 checked.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__start">
+        <a class="brand brand--footer" href="#top" aria-label="StayOn, back to top">
+          <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-device-mobile"></use></svg></span>
+          <span class="brand__name">StayOn</span>
+        </a>
+        <p>One tile, then out of the way.</p>
+      </div>
+      <p class="footer__credit">by mumayank</p>
+      <nav class="footer__links" aria-label="Site">
+        <a href="privacy/">Privacy</a>
+        <a href="#changelog">Changelog</a>
+        <a href="https://github.com/mumayank/stayon-releases/releases">Releases</a>
+        <span>Android 9+</span>
+        <span>Source private</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js?v=1" defer></script>
+</body>
+</html>

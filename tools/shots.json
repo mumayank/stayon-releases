@@ -1,0 +1,13 @@
+{
+  "package": "com.mumayank.stayon.debug.w20261202090000",
+  "activity": "com.mumayank.stayon.MainActivity",
+  "fontScale": 1.0,
+  "shots": [
+    {"name": "launch", "action": "launch", "wait": 4, "capture": false},
+    {"name": "off", "action": "tapText", "value": "Turn off", "wait": 3},
+    {"name": "on", "action": "tapText", "value": "Turn on", "wait": 4},
+    {"name": "shade", "action": "statusbar", "value": "expand", "wait": 2},
+    {"name": "shade-back", "action": "statusbar", "value": "collapse", "wait": 1, "capture": false},
+    {"name": "permissions", "action": "swipe", "value": "540 1900 540 500 400", "wait": 2}
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "outputs": [
+    {
+      "name": "hero-front",
+      "src": "on.png",
+      "width": 900,
+      "mode": "phone"
+    },
+    {
+      "name": "hero-back",
+      "src": "shade.png",
+      "width": 760,
+      "mode": "phone"
+    },
+    {
+      "name": "feature-a-card",
+      "src": "on.png",
+      "box": [
+        40,
+        365,
+        1040,
+        905
+      ],
+      "width": 1148,
+      "mode": "crop"
+    },
+    {
+      "name": "feature-b-two",
+      "src": "quick-settings2.png",
+      "width": 760,
+      "mode": "phone"
+    },
+    {
+      "name": "dark-stage",
+      "src": "off.png",
+      "width": 820,
+      "mode": "phone"
+    },
+    {
+      "name": "proof-large",
+      "src": "quick-settings2.png",
+      "box": [
+        30,
+        690,
+        1050,
+        1200
+      ],
+      "width": 1060,
+      "mode": "crop"
+    },
+    {
+      "name": "proof-small",
+      "src": "quick-settings2.png",
+      "box": [
+        30,
+        110,
+        1050,
+        300
+      ],
+      "width": 1085,
+      "mode": "crop"
+    },
+    {
+      "name": "strip-one",
+      "src": "tile-30s.png",
+      "width": 320,
+      "mode": "square"
+    },
+    {
+      "name": "strip-two",
+      "src": "tile-1h-active.png",
+      "width": 320,
+      "mode": "square"
+    },
+    {
+      "name": "strip-three",
+      "src": "tile-24h.png",
+      "width": 320,
+      "mode": "square"
+    },
+    {
+      "name": "setup-screen",
+      "src": "permissions.png",
+      "width": 900,
+      "mode": "phone"
+    }
+  ]
+}
