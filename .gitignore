@@ -4,3 +4,5 @@ source-shots/
 reports/
 node_modules/
 *.log
+.backups/
+tools/hq-tiles/out/

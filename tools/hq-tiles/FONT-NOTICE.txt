@@ -1,0 +1,12 @@
+Roboto and Roboto Condensed are Copyright 2011 Google Inc.
+Licensed under the Apache License, Version 2.0.
+https://www.apache.org/licenses/LICENSE-2.0
+https://github.com/googlefonts/roboto-2
+
+Files:
+- fonts/Roboto-Regular.ttf
+- fonts/Roboto-Medium.ttf
+- fonts/RobotoCondensed-Bold.ttf
+
+These fonts are used only by the local tile specimen renderer. They are not
+served to site visitors.

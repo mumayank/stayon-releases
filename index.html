@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-front.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script>
     (function () {
       document.documentElement.classList.add('js');
@@ -128,7 +128,7 @@
           <div class="feature-a__art reveal">
             <span class="big-time" aria-hidden="true">On</span>
             <figure class="stat-card">
-              <img src="assets/img/feature-a-card.webp" width="1148" height="619" alt="StayOn status card showing On for 1 hour and Up to 01:00 left." loading="lazy">
+              <img src="assets/img/feature-a-card.webp" width="1148" height="619" alt="StayOn status card showing On for 1 hour and Up to 01:00 left." data-quality="photo" loading="lazy">
               <figcaption class="sr-only">The app card reading the real system timeout.</figcaption>
             </figure>
             <div class="hand hand--card">
@@ -225,13 +225,13 @@
             <ul class="ticks">
               <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg> Same plan in both</li>
               <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"></use></svg> One minute tick</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-device-mobile"></use></svg> Touch reset is optional</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-device-mobile"></use></svg> Restart on touch is optional</li>
             </ul>
           </div>
 
           <div class="notifs__art reveal">
             <figure class="notif notif--big">
-              <img src="assets/img/proof-large.webp" width="1060" height="530" alt="The StayOn notification reading Up to 00:59 left with a Turn off action." loading="lazy">
+              <img src="assets/img/proof-large.webp" width="1060" height="530" alt="The StayOn notification reading Up to 00:59 left with a Turn off action." data-quality="photo" loading="lazy">
               <figcaption><span class="notif__dot" aria-hidden="true"></span> The shade, one minute in <span class="notif__muted">Up to 00:59 left</span></figcaption>
             </figure>
 
@@ -247,28 +247,28 @@
     <section class="section section--maps">
       <div class="wrap">
         <div class="maps__head reveal">
-          <h2>From ten seconds<br>to a day.</h2>
-          <p class="lead">Three real renders of the tile at the ends of its range, with the 1 hour default in the middle.</p>
+          <h2>From ten seconds <br>to a day.</h2>
+          <p class="lead">Three tile states, drawn at full resolution: the 10 second floor, the 1 hour default and the 24 hour ceiling.</p>
         </div>
 
-        <div class="maps__strip reveal" tabindex="0" role="group" aria-label="Three StayOn tile renders">
+        <div class="maps__strip reveal" tabindex="0" role="group" aria-label="Three StayOn tile states">
           <figure class="map-card map-card--one">
             <div class="map-card__img">
-              <img src="assets/img/strip-one.webp" width="320" height="320" alt="StayOn tile render showing 30s." loading="lazy">
+              <img src="assets/img/tile-10s.webp" width="1440" height="720" alt="Drawn Quick Settings tile for StayOn at 10 seconds, in the inactive state." loading="eager">
             </div>
-            <figcaption><span>01</span> Off, 30 seconds <em>the default off window</em></figcaption>
+            <figcaption><span>01</span> Floor, 10 seconds <em>the shortest off window</em></figcaption>
           </figure>
 
           <figure class="map-card map-card--two">
             <div class="map-card__img">
-              <img src="assets/img/strip-two.webp" width="320" height="320" alt="StayOn tile render showing 1h in the active state." loading="lazy">
+              <img src="assets/img/tile-1h.webp" width="1440" height="720" alt="Drawn Quick Settings tile for StayOn at 1 hour, in the active state." loading="eager">
             </div>
-            <figcaption><span>02</span> On, 1 hour <em>the default on window</em></figcaption>
+            <figcaption><span>02</span> Default, 1 hour <em>the default on window</em></figcaption>
           </figure>
 
           <figure class="map-card map-card--three">
             <div class="map-card__img">
-              <img src="assets/img/strip-three.webp" width="320" height="320" alt="StayOn tile render showing 24h." loading="lazy">
+              <img src="assets/img/tile-24h.webp" width="1440" height="720" alt="Drawn Quick Settings tile for StayOn at 24 hours, in the active state." loading="eager">
             </div>
             <figcaption><span>03</span> Ceiling, 24 hours <em>the top of the range</em></figcaption>
           </figure>
@@ -338,7 +338,7 @@
               <p>No widget, no shortcut, no ritual. It lives in Quick Settings.</p>
             </div>
             <div class="bento__art bento__art--coffee">
-              <img src="assets/img/strip-two.webp" width="320" height="320" alt="" loading="lazy">
+              <img src="assets/img/tile-bento.webp" width="960" height="960" alt="" loading="lazy">
             </div>
           </article>
 
@@ -397,12 +397,16 @@
 
         <ol class="changelog">
           <li class="changelog__item reveal">
+            <div class="changelog__meta"><strong>1.2.1</strong><span>2026-12-02</span></div>
+            <p class="changelog__notes">The accessibility service now appears as StayOn in system settings. Typo and copy cleanup. No behavior or permission change.</p>
+          </li>
+          <li class="changelog__item reveal">
             <div class="changelog__meta"><strong>1.2.0</strong><span>2026-12-02</span></div>
             <p class="changelog__notes">Self-update from GitHub with a SHA-256 check. A smaller R8 release. The tile, countdown and screen-off guard are unchanged.</p>
           </li>
           <li class="changelog__item reveal">
             <div class="changelog__meta"><strong>1.1.6</strong><span>2026-12-02</span></div>
-            <p class="changelog__notes">Touch reset through a view-based Accessibility service. Up to HH:MM left. API 36.1 Live Update proof.</p>
+            <p class="changelog__notes">Restart on touch through a view-based Accessibility service. Up to HH:MM left. API 36.1 Live Update proof.</p>
           </li>
           <li class="changelog__item reveal">
             <div class="changelog__meta"><strong>1.1.5</strong><span>2026-12-01</span></div>

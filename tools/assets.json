@@ -61,24 +61,6 @@
       "mode": "crop"
     },
     {
-      "name": "strip-one",
-      "src": "tile-30s.png",
-      "width": 320,
-      "mode": "square"
-    },
-    {
-      "name": "strip-two",
-      "src": "tile-1h-active.png",
-      "width": 320,
-      "mode": "square"
-    },
-    {
-      "name": "strip-three",
-      "src": "tile-24h.png",
-      "width": 320,
-      "mode": "square"
-    },
-    {
       "name": "setup-screen",
       "src": "permissions.png",
       "width": 900,
