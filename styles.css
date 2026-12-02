@@ -3241,3 +3241,25 @@ a.link-chip:hover {
     width: 168px;
   }
 }
+
+/* Touch targets: 44 CSS px minimum on coarse pointers. */
+
+@media (pointer: coarse) {
+  .brand,
+  .link-chip,
+  .setup__privacy-link,
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .theme {
+    width: 44px;
+    height: 44px;
+  }
+
+  .btn--nav {
+    min-height: 44px;
+  }
+}
