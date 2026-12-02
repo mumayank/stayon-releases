@@ -11,6 +11,12 @@ BUDGET="${SHOWCASE_BUDGET:-1100000}"
   exit 2
 }
 
+command -v typos >/dev/null 2>&1 || {
+  echo "typos-cli is required: brew install typos-cli" >&2
+  exit 2
+}
+typos
+
 python3 "$SKILL/scripts/copy-lint.py" "$ROOT/index.html"
 python3 "$SKILL/scripts/scan-private.py" "$ROOT"
 

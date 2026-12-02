@@ -1,0 +1,11 @@
+[files]
+extend-exclude = [
+  ".backups",
+  "captures",
+  "reports",
+  "tools/hq-tiles/fonts",
+  "tools/hq-tiles/out",
+]
+
+[default.extend-words]
+PN = "PN"
